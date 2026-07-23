@@ -1,0 +1,16 @@
+{
+  "name": "wine-evals-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "eval:baseline": "node scripts/run-evals.mjs --candidate baseline",
+    "eval:baseline:allow-fail": "node scripts/run-evals.mjs --candidate baseline --allow-fail",
+    "eval:candidate": "node scripts/run-evals.mjs --candidate candidate",
+    "test": "node --test"
+  }
+}

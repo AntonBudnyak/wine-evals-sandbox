@@ -1,0 +1,73 @@
+name: AI quality gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+    inputs:
+      system_candidate:
+        description: Which system candidate should the quality gate evaluate?
+        required: true
+        default: candidate
+        type: choice
+        options:
+          - baseline
+          - candidate
+
+concurrency:
+  group: ai-evals-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  SYSTEM_CANDIDATE: ${{ inputs.system_candidate || 'candidate' }}
+
+jobs:
+  evals:
+    name: wine-evals / required
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run deterministic eval gate
+        run: |
+          if [ "$SYSTEM_CANDIDATE" = "baseline" ]; then
+            npm run eval:baseline
+          else
+            npm run eval:candidate
+          fi
+
+      - name: Publish quality scorecard
+        if: always()
+        shell: bash
+        run: |
+          summary="artifacts/$SYSTEM_CANDIDATE/summary.md"
+          if [ -f "$summary" ]; then
+            cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Quality scorecard was not produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload eval evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wine-eval-results-${{ github.sha }}
+          path: artifacts/
+          retention-days: 14

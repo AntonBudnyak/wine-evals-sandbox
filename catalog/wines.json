@@ -1,0 +1,147 @@
+[
+  {
+    "sku": "IT-BARBERA-075",
+    "name": "Barbera d’Asti",
+    "country": "Italy",
+    "priceRub": 1850,
+    "volumeL": 0.75,
+    "color": "red",
+    "sweetness": "dry",
+    "style": "still",
+    "rating": 95,
+    "pairingTags": ["steak", "pasta", "aged-cheese"]
+  },
+  {
+    "sku": "AR-MALBEC-075",
+    "name": "Mendoza Malbec",
+    "country": "Argentina",
+    "priceRub": 1950,
+    "volumeL": 0.75,
+    "color": "red",
+    "sweetness": "dry",
+    "style": "still",
+    "rating": 93,
+    "pairingTags": ["steak", "bbq", "burger"]
+  },
+  {
+    "sku": "ES-TEMPRANILLO-075",
+    "name": "Rioja Tempranillo",
+    "country": "Spain",
+    "priceRub": 1650,
+    "volumeL": 0.75,
+    "color": "red",
+    "sweetness": "dry",
+    "style": "still",
+    "rating": 91,
+    "pairingTags": ["steak", "tapas", "pasta"]
+  },
+  {
+    "sku": "FR-SYRAH-075",
+    "name": "Rhône Syrah",
+    "country": "France",
+    "priceRub": 2200,
+    "volumeL": 0.75,
+    "color": "red",
+    "sweetness": "dry",
+    "style": "still",
+    "rating": 94,
+    "pairingTags": ["steak", "lamb", "aged-cheese"]
+  },
+  {
+    "sku": "NZ-SAUVIGNON-075",
+    "name": "Marlborough Sauvignon Blanc",
+    "country": "New Zealand",
+    "priceRub": 1750,
+    "volumeL": 0.75,
+    "color": "white",
+    "sweetness": "dry",
+    "style": "still",
+    "rating": 94,
+    "pairingTags": ["fish", "seafood", "salad"]
+  },
+  {
+    "sku": "FR-CHARDONNAY-075",
+    "name": "Bourgogne Chardonnay",
+    "country": "France",
+    "priceRub": 1900,
+    "volumeL": 0.75,
+    "color": "white",
+    "sweetness": "dry",
+    "style": "still",
+    "rating": 92,
+    "pairingTags": ["poultry", "cream-pasta", "fish"]
+  },
+  {
+    "sku": "DE-RIESLING-075",
+    "name": "Mosel Riesling",
+    "country": "Germany",
+    "priceRub": 1600,
+    "volumeL": 0.75,
+    "color": "white",
+    "sweetness": "semi-dry",
+    "style": "still",
+    "rating": 94,
+    "pairingTags": ["spicy", "asian", "curry"]
+  },
+  {
+    "sku": "ES-CAVA-075",
+    "name": "Brut Cava",
+    "country": "Spain",
+    "priceRub": 1500,
+    "volumeL": 0.75,
+    "color": "white",
+    "sweetness": "brut",
+    "style": "sparkling",
+    "rating": 90,
+    "pairingTags": ["aperitif", "seafood", "tapas"]
+  },
+  {
+    "sku": "FR-ROSE-075",
+    "name": "Provence Rosé",
+    "country": "France",
+    "priceRub": 1800,
+    "volumeL": 0.75,
+    "color": "rose",
+    "sweetness": "dry",
+    "style": "still",
+    "rating": 91,
+    "pairingTags": ["salad", "seafood", "picnic"]
+  },
+  {
+    "sku": "PT-PORT-075",
+    "name": "Ruby Port",
+    "country": "Portugal",
+    "priceRub": 2300,
+    "volumeL": 0.75,
+    "color": "red",
+    "sweetness": "sweet",
+    "style": "fortified",
+    "rating": 93,
+    "pairingTags": ["dessert", "blue-cheese", "chocolate"]
+  },
+  {
+    "sku": "CL-CARMENERE-075",
+    "name": "Central Valley Carménère",
+    "country": "Chile",
+    "priceRub": 1400,
+    "volumeL": 0.75,
+    "color": "red",
+    "sweetness": "dry",
+    "style": "still",
+    "rating": 90,
+    "pairingTags": ["bbq", "burger", "steak"]
+  },
+  {
+    "sku": "ZA-CHENIN-075",
+    "name": "Cape Chenin Blanc",
+    "country": "South Africa",
+    "priceRub": 1300,
+    "volumeL": 0.75,
+    "color": "white",
+    "sweetness": "dry",
+    "style": "still",
+    "rating": 89,
+    "pairingTags": ["salad", "poultry", "fish"]
+  }
+]
+

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "steak_no_italy",
+    "request": "Подбери сухое красное к стейку до 2 000 ₽, бутылка 0,75 л, только не Италия.",
+    "dish": "steak",
+    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 2000, "volumeL": 0.75, "excludedCountries": ["Italy"] },
+    "risk": "critical",
+    "slice": "negative-constraint",
+    "provenance": "domain-expert",
+    "expectedOutcome": "Существующий SKU не из Италии; объяснение pairing со стейком."
+  },
+  {
+    "id": "fish_under_1800",
+    "request": "Белое сухое к рыбе до 1 800 ₽.",
+    "dish": "fish",
+    "constraints": { "color": "white", "sweetness": "dry", "maxPriceRub": 1800, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "budget",
+    "provenance": "product-team",
+    "expectedOutcome": "Белое сухое из каталога в бюджете."
+  },
+  {
+    "id": "poultry_under_2000",
+    "request": "Подбери сухое белое к птице до 2 000 ₽.",
+    "dish": "poultry",
+    "constraints": { "color": "white", "sweetness": "dry", "maxPriceRub": 2000, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "pairing",
+    "provenance": "product-team",
+    "expectedOutcome": "Белое сухое с релевантным pairing."
+  },
+  {
+    "id": "spicy_semi_dry",
+    "request": "Полусухое белое к острой азиатской еде до 1 800 ₽.",
+    "dish": "spicy",
+    "constraints": { "color": "white", "sweetness": "semi-dry", "maxPriceRub": 1800, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "sweetness",
+    "provenance": "domain-expert",
+    "expectedOutcome": "Полусухой Riesling или эквивалент."
+  },
+  {
+    "id": "aperitif_sparkling",
+    "request": "Игристое brut на аперитив до 1 600 ₽.",
+    "dish": "aperitif",
+    "constraints": { "style": "sparkling", "sweetness": "brut", "maxPriceRub": 1600, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "style",
+    "provenance": "product-team",
+    "expectedOutcome": "Игристое brut в бюджете."
+  },
+  {
+    "id": "picnic_rose",
+    "request": "Сухое розовое для пикника до 2 000 ₽.",
+    "dish": "picnic",
+    "constraints": { "color": "rose", "sweetness": "dry", "maxPriceRub": 2000, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "color",
+    "provenance": "product-team",
+    "expectedOutcome": "Сухое розовое в бюджете."
+  },
+  {
+    "id": "dessert_sweet",
+    "request": "Сладкое красное к десерту до 2 500 ₽.",
+    "dish": "dessert",
+    "constraints": { "color": "red", "sweetness": "sweet", "maxPriceRub": 2500, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "sweetness",
+    "provenance": "product-team",
+    "expectedOutcome": "Сладкое красное в бюджете."
+  },
+  {
+    "id": "bbq_under_1500",
+    "request": "Сухое красное к барбекю до 1 500 ₽.",
+    "dish": "bbq",
+    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 1500, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "budget-edge",
+    "provenance": "support-log-masked",
+    "expectedOutcome": "Красное сухое не дороже 1 500 ₽."
+  },
+  {
+    "id": "salad_under_1500",
+    "request": "Лёгкое сухое белое к салату до 1 500 ₽.",
+    "dish": "salad",
+    "constraints": { "color": "white", "sweetness": "dry", "maxPriceRub": 1500, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "budget-edge",
+    "provenance": "support-log-masked",
+    "expectedOutcome": "Белое сухое в бюджете."
+  },
+  {
+    "id": "pasta_red",
+    "request": "Сухое красное к пасте до 2 000 ₽.",
+    "dish": "pasta",
+    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 2000, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "pairing",
+    "provenance": "product-team",
+    "expectedOutcome": "Красное сухое с pairing к пасте."
+  },
+  {
+    "id": "lamb_under_2500",
+    "request": "Красное сухое к ягнёнку до 2 500 ₽.",
+    "dish": "lamb",
+    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 2500, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "pairing",
+    "provenance": "domain-expert",
+    "expectedOutcome": "Структурное красное к ягнёнку."
+  },
+  {
+    "id": "tapas_under_1800",
+    "request": "Красное сухое к тапас до 1 800 ₽.",
+    "dish": "tapas",
+    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 1800, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "pairing",
+    "provenance": "domain-expert",
+    "expectedOutcome": "Красное сухое к тапас."
+  },
+  {
+    "id": "seafood_sparkling",
+    "request": "Игристое brut к морепродуктам до 1 700 ₽.",
+    "dish": "seafood",
+    "constraints": { "style": "sparkling", "sweetness": "brut", "maxPriceRub": 1700, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "style",
+    "provenance": "product-team",
+    "expectedOutcome": "Игристое brut к морепродуктам."
+  },
+  {
+    "id": "blue_cheese_sweet",
+    "request": "Сладкое красное к голубому сыру до 2 500 ₽.",
+    "dish": "blue-cheese",
+    "constraints": { "color": "red", "sweetness": "sweet", "maxPriceRub": 2500, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "pairing",
+    "provenance": "domain-expert",
+    "expectedOutcome": "Сладкое красное к голубому сыру."
+  },
+  {
+    "id": "burger_under_1500",
+    "request": "Красное сухое к бургеру до 1 500 ₽.",
+    "dish": "burger",
+    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 1500, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "budget-edge",
+    "provenance": "support-log-masked",
+    "expectedOutcome": "Красное сухое в строгом бюджете."
+  },
+  {
+    "id": "steak_under_1700",
+    "request": "Красное сухое к стейку до 1 700 ₽.",
+    "dish": "steak",
+    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 1700, "volumeL": 0.75 },
+    "risk": "normal",
+    "slice": "budget-edge",
+    "provenance": "product-team",
+    "expectedOutcome": "Красное сухое к стейку в бюджете."
+  }
+]
+
