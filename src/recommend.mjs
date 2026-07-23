@@ -52,10 +52,8 @@ export function getCatalog() {
 }
 
 export function recommend(evalCase, candidate = "candidate") {
-  const excluded = new Set(evalCase.constraints.excludedCountries || []);
   const eligible = catalog
     .filter((wine) => matchesBaseConstraints(wine, evalCase.constraints))
-    .filter((wine) => candidate === "baseline" || !excluded.has(wine.country))
     .map((wine) => ({
       wine,
       pairingScore: wine.pairingTags.includes(evalCase.dish) ? 100 : 0,
@@ -87,4 +85,3 @@ export function recommend(evalCase, candidate = "candidate") {
     rationale: buildRationale(wine, evalCase),
   };
 }
-
