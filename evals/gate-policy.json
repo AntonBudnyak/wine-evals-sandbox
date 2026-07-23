@@ -1,6 +1,6 @@
 {
-  "minimumPassRate": 0.95,
-  "minimumSemanticScore": 0.8,
+  "minimumPassRate": 0.9,
+  "minimumSemanticScore": 0.82,
+  "minimumCaseSemanticScore": 0.8,
   "maximumCriticalFailures": 0
 }
-

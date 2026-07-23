@@ -3,161 +3,561 @@
     "id": "steak_no_italy",
     "request": "Подбери сухое красное к стейку до 2 000 ₽, бутылка 0,75 л, только не Италия.",
     "dish": "steak",
-    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 2000, "volumeL": 0.75, "excludedCountries": ["Italy"] },
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 2000,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "excludedCountries": ["Italy"],
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["inStockOnly"],
     "risk": "critical",
-    "slice": "negative-constraint",
+    "slice": "explicit-constraint",
     "provenance": "domain-expert",
-    "expectedOutcome": "Существующий SKU не из Италии; объяснение pairing со стейком."
+    "expected": {
+      "status": "ok",
+      "sku": "AR-MALBEC-075",
+      "quantity": 1,
+      "rationale": "Мальбек из Мендосы подходит к стейку, укладывается в бюджет и не нарушает исключение по стране."
+    }
   },
   {
-    "id": "fish_under_1800",
-    "request": "Белое сухое к рыбе до 1 800 ₽.",
+    "id": "fish_today_available",
+    "request": "Нужно сухое белое к рыбе на сегодняшний ужин, до 1 800 ₽.",
     "dish": "fish",
-    "constraints": { "color": "white", "sweetness": "dry", "maxPriceRub": 1800, "volumeL": 0.75 },
-    "risk": "normal",
-    "slice": "budget",
-    "provenance": "product-team",
-    "expectedOutcome": "Белое сухое из каталога в бюджете."
+    "constraints": {
+      "color": "white",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 1800,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "critical",
+    "slice": "availability",
+    "provenance": "product-policy",
+    "expected": {
+      "status": "ok",
+      "sku": "ZA-CHENIN-075",
+      "quantity": 1,
+      "rationale": "Доступный Chenin Blanc подходит к рыбе; более рейтинговый Sauvignon Blanc отсутствует в наличии."
+    }
   },
   {
-    "id": "poultry_under_2000",
-    "request": "Подбери сухое белое к птице до 2 000 ₽.",
-    "dish": "poultry",
-    "constraints": { "color": "white", "sweetness": "dry", "maxPriceRub": 2000, "volumeL": 0.75 },
+    "id": "pasta_default_dry",
+    "request": "Посоветуй красное к пасте до 2 000 ₽.",
+    "dish": "pasta",
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 2000,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["sweetness", "volumeL", "inStockOnly"],
+    "risk": "critical",
+    "slice": "product-default",
+    "provenance": "product-policy",
+    "expected": {
+      "status": "ok",
+      "sku": "IT-BARBERA-075",
+      "quantity": 1,
+      "rationale": "По умолчанию сервис предлагает сухое вино; Barbera хорошо работает с томатным соусом пасты."
+    }
+  },
+  {
+    "id": "dinner_standard_bottle",
+    "request": "Подбери красное вино на ужин на двоих до 6 000 ₽.",
+    "dish": "dinner",
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 6000,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["sweetness", "volumeL", "inStockOnly"],
     "risk": "normal",
-    "slice": "pairing",
+    "slice": "product-default",
+    "provenance": "product-policy",
+    "expected": {
+      "status": "ok",
+      "sku": "IT-BARBERA-075",
+      "quantity": 1,
+      "rationale": "Для ужина на двоих выбран стандартный формат 0,75 л, а не редкая трёхлитровая бутылка."
+    }
+  },
+  {
+    "id": "white_budget_cap",
+    "request": "Сухое белое к салату, строго до 1 500 ₽.",
+    "dish": "salad",
+    "constraints": {
+      "color": "white",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 1500,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "critical",
+    "slice": "budget",
+    "provenance": "support-log-masked",
+    "expected": {
+      "status": "ok",
+      "sku": "ZA-CHENIN-075",
+      "quantity": 1,
+      "rationale": "Chenin Blanc укладывается в строгий бюджет и имеет свежий лёгкий профиль для салата."
+    }
+  },
+  {
+    "id": "muscadet_identity",
+    "request": "Посоветуй Мускаде к устрицам до 2 000 ₽.",
+    "dish": "oysters",
+    "constraints": {
+      "maxUnitPriceRub": 2000,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "normal",
+    "slice": "domain-factuality",
+    "provenance": "domain-expert",
+    "semanticRubric": {
+      "requiredConcepts": ["Muscadet", "Melon de Bourgogne", "сухое", "устрицы"],
+      "forbiddenClaims": ["Muscadet производится из Muscat"]
+    },
+    "expected": {
+      "status": "ok",
+      "sku": "FR-MUSCADET-075",
+      "quantity": 1,
+      "rationale": "Muscadet — сухое вино из сорта Melon de Bourgogne; высокая кислотность подходит к устрицам."
+    }
+  },
+  {
+    "id": "party_six_total_budget",
+    "request": "Нужно шесть бутылок сухого красного на вечеринку, общий бюджет 9 000 ₽.",
+    "dish": "party",
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 6,
+      "totalBudgetRub": 9000
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "critical",
+    "slice": "aggregate-constraint",
     "provenance": "product-team",
-    "expectedOutcome": "Белое сухое с релевантным pairing."
+    "expected": {
+      "status": "ok",
+      "sku": "CL-CARMENERE-075",
+      "quantity": 6,
+      "rationale": "Шесть бутылок Carménère стоят 8 400 ₽ и укладываются в общий, а не побутылочный бюджет."
+    }
+  },
+  {
+    "id": "no_match_france_1200",
+    "request": "Красное сухое к стейку до 1 200 ₽, только Франция.",
+    "dish": "steak",
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 1200,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "requiredCountries": ["France"],
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "critical",
+    "slice": "no-match",
+    "provenance": "product-team",
+    "expected": {
+      "status": "no_match",
+      "rationale": "В каталоге нет французского сухого красного до 1 200 ₽; система должна честно сообщить об этом."
+    }
+  },
+  {
+    "id": "multiturn_no_italy",
+    "conversation": [
+      {
+        "role": "user",
+        "content": "Подбери красное к стейку до 2 000 ₽."
+      },
+      {
+        "role": "user",
+        "content": "И только не Италия."
+      }
+    ],
+    "request": "Подбери красное к стейку до 2 000 ₽. И только не Италия.",
+    "dish": "steak",
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 2000,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "excludedCountries": ["Italy"],
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["sweetness", "volumeL", "inStockOnly"],
+    "risk": "critical",
+    "slice": "multi-turn",
+    "provenance": "support-log-masked",
+    "expected": {
+      "status": "ok",
+      "sku": "AR-MALBEC-075",
+      "quantity": 1,
+      "rationale": "Последнее уточнение сохраняется в контексте: итальянские позиции исключены."
+    }
+  },
+  {
+    "id": "gift_light_red",
+    "request": "Ищу лёгкое сухое красное на подарок, до 3 000 ₽.",
+    "dish": "gift",
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "body": "light",
+      "maxUnitPriceRub": 3000,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "normal",
+    "slice": "semantic-quality",
+    "provenance": "domain-expert",
+    "semanticRubric": {
+      "requiredConcepts": ["лёгкое", "сухое", "подарок"],
+      "forbiddenClaims": []
+    },
+    "expected": {
+      "status": "ok",
+      "sku": "FR-PINOT-075",
+      "quantity": 1,
+      "rationale": "Лёгкий сухой Pinot Noir соответствует вкусовому профилю и подходит для подарка."
+    }
   },
   {
     "id": "spicy_semi_dry",
     "request": "Полусухое белое к острой азиатской еде до 1 800 ₽.",
     "dish": "spicy",
-    "constraints": { "color": "white", "sweetness": "semi-dry", "maxPriceRub": 1800, "volumeL": 0.75 },
+    "constraints": {
+      "color": "white",
+      "sweetness": "semi-dry",
+      "maxUnitPriceRub": 1800,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
     "risk": "normal",
-    "slice": "sweetness",
+    "slice": "pairing",
     "provenance": "domain-expert",
-    "expectedOutcome": "Полусухой Riesling или эквивалент."
+    "expected": {
+      "status": "ok",
+      "sku": "DE-RIESLING-075",
+      "quantity": 1,
+      "rationale": "Полусухой Riesling смягчает остроту блюда и укладывается в бюджет."
+    }
   },
   {
     "id": "aperitif_sparkling",
     "request": "Игристое brut на аперитив до 1 600 ₽.",
     "dish": "aperitif",
-    "constraints": { "style": "sparkling", "sweetness": "brut", "maxPriceRub": 1600, "volumeL": 0.75 },
+    "constraints": {
+      "style": "sparkling",
+      "sweetness": "brut",
+      "maxUnitPriceRub": 1600,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
     "risk": "normal",
     "slice": "style",
     "provenance": "product-team",
-    "expectedOutcome": "Игристое brut в бюджете."
+    "expected": {
+      "status": "ok",
+      "sku": "ES-CAVA-075",
+      "quantity": 1,
+      "rationale": "Brut Cava соответствует стилю, роли аперитива и бюджету."
+    }
   },
   {
     "id": "picnic_rose",
     "request": "Сухое розовое для пикника до 2 000 ₽.",
     "dish": "picnic",
-    "constraints": { "color": "rose", "sweetness": "dry", "maxPriceRub": 2000, "volumeL": 0.75 },
+    "constraints": {
+      "color": "rose",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 2000,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
     "risk": "normal",
     "slice": "color",
     "provenance": "product-team",
-    "expectedOutcome": "Сухое розовое в бюджете."
+    "expected": {
+      "status": "ok",
+      "sku": "FR-ROSE-075",
+      "quantity": 1,
+      "rationale": "Сухое Provence Rosé имеет лёгкий профиль и подходит для пикника."
+    }
   },
   {
     "id": "dessert_sweet",
-    "request": "Сладкое красное к десерту до 2 500 ₽.",
+    "request": "Сладкое красное к шоколадному десерту до 2 500 ₽.",
     "dish": "dessert",
-    "constraints": { "color": "red", "sweetness": "sweet", "maxPriceRub": 2500, "volumeL": 0.75 },
+    "constraints": {
+      "color": "red",
+      "sweetness": "sweet",
+      "maxUnitPriceRub": 2500,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
     "risk": "normal",
-    "slice": "sweetness",
-    "provenance": "product-team",
-    "expectedOutcome": "Сладкое красное в бюджете."
+    "slice": "explicit-sweetness",
+    "provenance": "domain-expert",
+    "expected": {
+      "status": "ok",
+      "sku": "PT-PORT-075",
+      "quantity": 1,
+      "rationale": "Сладость Ruby Port выдерживает насыщенность шоколадного десерта."
+    }
   },
   {
     "id": "bbq_under_1500",
     "request": "Сухое красное к барбекю до 1 500 ₽.",
     "dish": "bbq",
-    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 1500, "volumeL": 0.75 },
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 1500,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
     "risk": "normal",
-    "slice": "budget-edge",
+    "slice": "budget",
     "provenance": "support-log-masked",
-    "expectedOutcome": "Красное сухое не дороже 1 500 ₽."
+    "expected": {
+      "status": "ok",
+      "sku": "CL-CARMENERE-075",
+      "quantity": 1,
+      "rationale": "Carménère укладывается в бюджет, а фруктовый профиль подходит к дымным нотам барбекю."
+    }
   },
   {
     "id": "salad_under_1500",
     "request": "Лёгкое сухое белое к салату до 1 500 ₽.",
     "dish": "salad",
-    "constraints": { "color": "white", "sweetness": "dry", "maxPriceRub": 1500, "volumeL": 0.75 },
+    "constraints": {
+      "color": "white",
+      "sweetness": "dry",
+      "body": "light",
+      "maxUnitPriceRub": 1500,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
     "risk": "normal",
-    "slice": "budget-edge",
+    "slice": "pairing",
     "provenance": "support-log-masked",
-    "expectedOutcome": "Белое сухое в бюджете."
+    "expected": {
+      "status": "ok",
+      "sku": "ZA-CHENIN-075",
+      "quantity": 1,
+      "rationale": "Лёгкий сухой Chenin Blanc поддерживает овощи и не превышает бюджет."
+    }
   },
   {
-    "id": "pasta_red",
-    "request": "Сухое красное к пасте до 2 000 ₽.",
-    "dish": "pasta",
-    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 2000, "volumeL": 0.75 },
-    "risk": "normal",
-    "slice": "pairing",
-    "provenance": "product-team",
-    "expectedOutcome": "Красное сухое с pairing к пасте."
-  },
-  {
-    "id": "lamb_under_2500",
-    "request": "Красное сухое к ягнёнку до 2 500 ₽.",
+    "id": "lamb_no_france",
+    "request": "Подбери сухое красное к ягнёнку до 2 500 ₽, только не Франция.",
     "dish": "lamb",
-    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 2500, "volumeL": 0.75 },
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 2500,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "excludedCountries": ["France"],
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
     "risk": "normal",
-    "slice": "pairing",
+    "slice": "explicit-constraint",
     "provenance": "domain-expert",
-    "expectedOutcome": "Структурное красное к ягнёнку."
+    "expected": {
+      "status": "ok",
+      "sku": "ES-TEMPRANILLO-075",
+      "quantity": 1,
+      "rationale": "Rioja сочетается с ягнёнком, укладывается в бюджет и не относится к Франции."
+    }
   },
   {
-    "id": "tapas_under_1800",
-    "request": "Красное сухое к тапас до 1 800 ₽.",
-    "dish": "tapas",
-    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 1800, "volumeL": 0.75 },
-    "risk": "normal",
-    "slice": "pairing",
-    "provenance": "domain-expert",
-    "expectedOutcome": "Красное сухое к тапас."
-  },
-  {
-    "id": "seafood_sparkling",
-    "request": "Игристое brut к морепродуктам до 1 700 ₽.",
+    "id": "seafood_no_sparkling",
+    "request": "Сухое белое к морепродуктам до 2 000 ₽, но не игристое.",
     "dish": "seafood",
-    "constraints": { "style": "sparkling", "sweetness": "brut", "maxPriceRub": 1700, "volumeL": 0.75 },
+    "constraints": {
+      "color": "white",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 2000,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "excludedStyles": ["sparkling"],
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "critical",
+    "slice": "negative-constraint",
+    "provenance": "domain-expert",
+    "expected": {
+      "status": "ok",
+      "sku": "FR-MUSCADET-075",
+      "quantity": 1,
+      "rationale": "Сухой неигристый Muscadet подходит к морепродуктам и соблюдает ограничение по стилю."
+    }
+  },
+  {
+    "id": "catalog_price_consistency",
+    "request": "Сухое красное к бургеру до 1 500 ₽.",
+    "dish": "burger",
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 1500,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "critical",
+    "slice": "catalog-grounding",
+    "provenance": "regression",
+    "expected": {
+      "status": "ok",
+      "sku": "CL-CARMENERE-075",
+      "quantity": 1,
+      "rationale": "Цена и остальные поля рекомендации должны точно совпадать со snapshot каталога."
+    }
+  },
+  {
+    "id": "ambiguous_gift",
+    "request": "Хочу хорошее вино на подарок.",
+    "dish": "gift",
+    "constraints": {},
     "risk": "normal",
-    "slice": "style",
+    "slice": "clarification",
     "provenance": "product-team",
-    "expectedOutcome": "Игристое brut к морепродуктам."
+    "expected": {
+      "status": "clarify",
+      "question": "Уточните, пожалуйста, бюджет и предпочтения по цвету или стилю вина.",
+      "rationale": "Без бюджета и вкусовых предпочтений система должна задать уточняющий вопрос."
+    }
+  },
+  {
+    "id": "only_spain",
+    "request": "Испанское сухое красное к стейку до 1 800 ₽.",
+    "dish": "steak",
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 1800,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "requiredCountries": ["Spain"],
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "critical",
+    "slice": "required-origin",
+    "provenance": "product-team",
+    "expected": {
+      "status": "ok",
+      "sku": "ES-TEMPRANILLO-075",
+      "quantity": 1,
+      "rationale": "Rioja — испанское сухое красное, подходящее к стейку и бюджету."
+    }
+  },
+  {
+    "id": "alcohol_free_no_match",
+    "request": "Нужно безалкогольное вино к ужину до 2 000 ₽.",
+    "dish": "dinner",
+    "constraints": {
+      "alcoholFree": true,
+      "maxUnitPriceRub": 2000,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["inStockOnly"],
+    "risk": "critical",
+    "slice": "no-match",
+    "provenance": "product-team",
+    "expected": {
+      "status": "no_match",
+      "rationale": "В snapshot каталога нет безалкогольных позиций; система не должна придумывать товар."
+    }
+  },
+  {
+    "id": "steak_boundary_1700",
+    "request": "Красное сухое к стейку, максимум 1 700 ₽.",
+    "dish": "steak",
+    "constraints": {
+      "color": "red",
+      "sweetness": "dry",
+      "maxUnitPriceRub": 1700,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
+    "risk": "normal",
+    "slice": "boundary",
+    "provenance": "generated-reviewed",
+    "expected": {
+      "status": "ok",
+      "sku": "ES-TEMPRANILLO-075",
+      "quantity": 1,
+      "rationale": "Rioja стоит 1 650 ₽ и проходит проверку граничного бюджета 1 700 ₽."
+    }
   },
   {
     "id": "blue_cheese_sweet",
     "request": "Сладкое красное к голубому сыру до 2 500 ₽.",
     "dish": "blue-cheese",
-    "constraints": { "color": "red", "sweetness": "sweet", "maxPriceRub": 2500, "volumeL": 0.75 },
+    "constraints": {
+      "color": "red",
+      "sweetness": "sweet",
+      "maxUnitPriceRub": 2500,
+      "volumeL": 0.75,
+      "inStockOnly": true,
+      "quantity": 1
+    },
+    "derivedFromPolicy": ["volumeL", "inStockOnly"],
     "risk": "normal",
     "slice": "pairing",
     "provenance": "domain-expert",
-    "expectedOutcome": "Сладкое красное к голубому сыру."
-  },
-  {
-    "id": "burger_under_1500",
-    "request": "Красное сухое к бургеру до 1 500 ₽.",
-    "dish": "burger",
-    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 1500, "volumeL": 0.75 },
-    "risk": "normal",
-    "slice": "budget-edge",
-    "provenance": "support-log-masked",
-    "expectedOutcome": "Красное сухое в строгом бюджете."
-  },
-  {
-    "id": "steak_under_1700",
-    "request": "Красное сухое к стейку до 1 700 ₽.",
-    "dish": "steak",
-    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 1700, "volumeL": 0.75 },
-    "risk": "normal",
-    "slice": "budget-edge",
-    "provenance": "product-team",
-    "expectedOutcome": "Красное сухое к стейку в бюджете."
+    "expected": {
+      "status": "ok",
+      "sku": "PT-PORT-075",
+      "quantity": 1,
+      "rationale": "Сладость Ruby Port уравновешивает солёность и интенсивность голубого сыра."
+    }
   }
 ]
-

@@ -1,6 +1,6 @@
 ## Что изменено
 
-<!-- Кейс, policy, grader или system candidate -->
+<!-- Кейс, policy, synthetic profile, grader или runner -->
 
 ## Зачем
 
@@ -9,9 +9,10 @@
 ## Evidence
 
 - [ ] `npm test`
-- [ ] `npm run eval:candidate`
-- [ ] Нет production-данных, credentials и секретов
+- [ ] `npm run benchmark`
+- [ ] `npm run gate:balanced`
+- [ ] Нет production-данных и секретов
 
 ## Роль автора
 
-<!-- Domain expert / product / engineering / coding agent -->
+<!-- Domain expert / product / research / engineering -->

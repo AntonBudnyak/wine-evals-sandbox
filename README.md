@@ -1,84 +1,131 @@
 # Wine Evals Sandbox
 
-[![AI quality gate](https://github.com/AntonBudnyak/wine-evals-sandbox/actions/workflows/evals.yml/badge.svg)](https://github.com/AntonBudnyak/wine-evals-sandbox/actions/workflows/evals.yml)
+[![Synthetic AI quality gate](https://github.com/AntonBudnyak/wine-evals-sandbox/actions/workflows/evals.yml/badge.svg)](https://github.com/AntonBudnyak/wine-evals-sandbox/actions/workflows/evals.yml)
 
-Учебный репозиторий к лекции о тестировании AI-систем. Он показывает весь путь:
+Учебный репозиторий о тестировании AI-систем на примере сервиса подбора вина:
 
-`реалистичный запрос → Golden Dataset → candidate → graders → Quality Gate → решение о merge`
+`запрос → Golden Dataset → ответ системы → graders → метрики → Quality Gate`
 
-Это намеренно небольшой и полностью воспроизводимый пример. В нём нет production-данных, API-ключей и вызовов внешней LLM: поэтому участники видят именно устройство eval-процесса, а не ждут сеть и не тратят токены.
+В проекте сравниваются три детерминированных синтетических профиля:
 
-## Что показывать в GitHub
+- **Economy** — минимальная относительная стоимость, но частые потери ограничений;
+- **Balanced** — соблюдает строгие правила, однако иногда даёт слабое предметное объяснение;
+- **Strong** — наиболее полные и качественные ответы при максимальной относительной стоимости.
 
-Главная демонстрация проходит в двух заранее подготовленных pull request:
+Это не результаты реальных коммерческих моделей. Профили специально сконструированы так, чтобы benchmark был бесплатным, быстрым и полностью воспроизводимым.
 
-- **красный PR:** обычные unit-тесты проходят, но AI Quality Gate находит критическую продуктовую ошибку и блокирует merge;
-- **зелёный PR:** новый экспертный кейс проходит тот же набор проверок, required check разрешает merge.
+## Быстрый старт
 
-Ключевой запрос пользователя:
-
-> Подбери сухое красное к стейку до 2 000 ₽, бутылка 0,75 л, только не Италия.
-
-Слабая версия системы рекомендует `Barbera d’Asti · Italy`. Ответ корректно оформлен, товар существует, объяснение звучит убедительно — но нарушено явное ограничение. Поэтому semantic grader проходит, hard-constraint grader падает, а `maximumCriticalFailures: 0` превращает ошибку в `MERGE BLOCKED`.
-
-Исправленная версия сначала применяет ограничения, затем ранжирует варианты и выбирает `Mendoza Malbec · Argentina`: `16/16`, `MERGE ALLOWED`.
-
-## Запуск прямо в GitHub
-
-1. Откройте **Actions → AI quality gate**.
-2. Нажмите **Run workflow**.
-3. Выберите `baseline` — прогон намеренно завершится красным: `15/16`, один critical failure.
-4. Повторите с `candidate` — прогон станет зелёным: `16/16`.
-5. Откройте страницу run: результат виден в **Summary**, а полные JSON, JUnit и HTML-отчёты — в **Artifacts**.
-
-Участникам курса не нужны credentials. Публичный репозиторий, код, pull request и история Actions доступны на чтение без токенов. Запускать workflow в исходном репозитории может владелец; участники могут сделать fork и запускать его у себя.
-
-## Из чего состоит проверка
-
-| Компонент | Файл | Что доказывает |
-|---|---|---|
-| Golden Dataset | [`evals/golden-cases.json`](evals/golden-cases.json) | Какие продуктовые ситуации считаются важными |
-| Gate policy | [`evals/gate-policy.json`](evals/gate-policy.json) | При каких метриках изменение можно выпускать |
-| System candidate | [`src/recommend.mjs`](src/recommend.mjs) | Сравнение baseline и исправленной логики |
-| Graders | [`src/graders.mjs`](src/graders.mjs) | Schema, grounding, hard constraints и semantic fixture |
-| Eval runner | [`scripts/run-evals.mjs`](scripts/run-evals.mjs) | Подсчёт метрик, решение gate, отчёты |
-| CI workflow | [`.github/workflows/evals.yml`](.github/workflows/evals.yml) | Автоматический запуск на каждом pull request |
-| Классические тесты | [`test/recommend.test.mjs`](test/recommend.test.mjs) | Контракт функции и базовые инварианты кода |
-
-Важное различие: unit-тесты проверяют детерминированные свойства программы. Golden Dataset проверяет продуктовые ожидания на множестве реальных сценариев. Одно не заменяет другое.
-
-## Локальный резервный запуск
-
-Нужен Node.js 24+:
+Нужен Node.js 24+.
 
 ```powershell
 npm.cmd ci
 npm.cmd test
-npm.cmd run demo
+npm.cmd run benchmark
 ```
 
-Отдельные прогоны:
+Ожидаемая матрица:
+
+| Profile | Passed | Critical | Hard | Semantic | Cost | Gate |
+|---|---:|---:|---:|---:|---:|---|
+| Economy | 14/24 | 8 | 9 | 0,82 | 1× | BLOCKED |
+| Balanced | 22/24 | 0 | 0 | 0,89 | 3× | PASSED |
+| Strong | 24/24 | 0 | 0 | 0,95 | 9× | PASSED |
+
+Полные отчёты появятся в `artifacts/`.
+
+## Что проверяется
+
+Golden Dataset содержит 24 сценария:
+
+| Класс | Пример ошибки |
+|---|---|
+| Явные ограничения | Выбрана Италия при запросе «только не Италия» |
+| Наличие | Рекомендован товар с остатком `0` |
+| Продуктовые дефолты | Без просьбы предложено сладкое вино или бутылка 3 л |
+| Бюджет | Превышена максимальная цена или общий бюджет на шесть бутылок |
+| Catalog grounding | Придуман SKU или изменена цена существующего товара |
+| Предметные факты | Перепутаны Muscadet, Muscat и Melon de Bourgogne |
+| Диалог | Потеряно уточнение из второго сообщения |
+| No-match | Вместо честного отказа система придумывает подходящий товар |
+| Семантика | Выбор формально корректен, но объяснение не отвечает задаче |
+| Clarification | Система угадывает вместо уточнения бюджета и предпочтений |
+
+Кейсы имеют:
+
+- реалистичный запрос;
+- структурированные constraints;
+- уровень риска `normal` или `critical`;
+- тематический slice;
+- provenance;
+- ожидаемый тип ответа и объяснение.
+
+## Строгие проверки и synthetic judge
+
+То, что можно определить однозначно, проверяется кодом:
+
+- SKU существует;
+- поля ответа совпадают с каталогом;
+- товар есть в наличии;
+- соблюдены цена, объём, количество, страна, стиль и сладость;
+- корректно рассчитан общий бюджет;
+- система умеет вернуть `no_match` или `clarify`.
+
+Синтетический judge оценивает:
+
+- релевантность;
+- предметную корректность;
+- качество объяснения.
+
+Judge не может компенсировать нарушение строгого ограничения. Убедительный текст про отсутствующий товар всё равно приводит к failure.
+
+## Quality Gate
+
+Политика находится в [`evals/gate-policy.json`](evals/gate-policy.json):
+
+- pass rate не ниже 90%;
+- средний semantic score не ниже 0,82;
+- ни одного critical failure;
+- отдельный ответ проходит semantic threshold 0,80.
+
+Поэтому Economy блокируется, Balanced проходит с двумя некритичными semantic failures, а Strong проходит все сценарии.
+
+Отдельные проверки:
 
 ```powershell
-npm.cmd run eval:baseline:allow-fail
-npm.cmd run eval:candidate
+# Намеренно завершается с ненулевым кодом
+npm.cmd run gate:economy
+
+# Проходят Quality Gate
+npm.cmd run gate:balanced
+npm.cmd run gate:strong
 ```
 
-Отчёты появятся в `artifacts/baseline/` и `artifacts/candidate/`.
+## Структура
 
-## Как здесь работают люди с разной экспертизой
+| Компонент | Файл |
+|---|---|
+| Snapshot каталога | [`catalog/wines.json`](catalog/wines.json) |
+| Golden Dataset | [`evals/golden-cases.json`](evals/golden-cases.json) |
+| Продуктовые правила | [`evals/business-rules.json`](evals/business-rules.json) |
+| Синтетические профили и ошибки | [`evals/model-profiles.json`](evals/model-profiles.json) |
+| Quality Gate policy | [`evals/gate-policy.json`](evals/gate-policy.json) |
+| Применение продуктовых дефолтов | [`src/cases.mjs`](src/cases.mjs) |
+| Симулятор ответов | [`src/synthetic-model.mjs`](src/synthetic-model.mjs) |
+| Graders | [`src/graders.mjs`](src/graders.mjs) |
+| Eval runner и отчёты | [`scripts/run-evals.mjs`](scripts/run-evals.mjs) |
+| Unit-тесты инфраструктуры | [`test/evaluation.test.mjs`](test/evaluation.test.mjs) |
+| Автоматическая проверка PR | [`.github/workflows/evals.yml`](.github/workflows/evals.yml) |
 
-- винный эксперт добавляет или уточняет кейс, ограничения, риск и ожидаемое поведение;
-- product-эксперт определяет политику Quality Gate;
-- разработчик или coding agent меняет систему и graders;
-- GitHub одинаково проверяет изменения каждого участника и оставляет evidence.
+## Практические задания
 
-Практическая инструкция для участника: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+1. Добавьте новый реалистичный кейс и определите его risk и slice.
+2. Создайте ошибку нового типа в профиле Economy.
+3. Измените порог Quality Gate и объясните продуктовый эффект.
+4. Исправьте один failure Economy детерминированным guardrail.
+5. Сравните общий pass rate с результатами по отдельным slices.
+6. Проверьте, почему высокий средний score не должен скрывать critical failure.
 
-Секреты для GitHub Actions не нужны. Встроенный `GITHUB_TOKEN` выдаётся GitHub автоматически только на время job и здесь имеет минимальное разрешение `contents: read`.
+После push GitHub Actions автоматически запускает unit-тесты и полный benchmark. Обязательный check `wine-evals / required` использует профиль Balanced.
 
-## Где здесь CI/CD
-
-Workflow — это CI и pre-deployment Quality Gate: он автоматически проверяет каждое изменение и способен запретить merge. Само production-развёртывание в sandbox намеренно отсутствует, потому что у примера нет сервиса для выкладки. В реальном проекте job деплоя ставится после этого gate и запускается только при зелёном результате.
-
-Подробный сценарий показа: [`DEMO_GUIDE.md`](DEMO_GUIDE.md).
+Правила добавления изменений описаны в [`CONTRIBUTING.md`](CONTRIBUTING.md).

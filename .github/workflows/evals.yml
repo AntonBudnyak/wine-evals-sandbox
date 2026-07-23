@@ -1,4 +1,4 @@
-name: AI quality gate
+name: Synthetic AI quality gate
 
 on:
   pull_request:
@@ -7,14 +7,15 @@ on:
   merge_group:
   workflow_dispatch:
     inputs:
-      system_candidate:
-        description: Which system candidate should the quality gate evaluate?
+      gate_profile:
+        description: Which synthetic profile should control the Quality Gate?
         required: true
-        default: candidate
+        default: balanced
         type: choice
         options:
-          - baseline
-          - candidate
+          - economy
+          - balanced
+          - strong
 
 concurrency:
   group: ai-evals-${{ github.workflow }}-${{ github.ref }}
@@ -24,7 +25,7 @@ permissions:
   contents: read
 
 env:
-  SYSTEM_CANDIDATE: ${{ inputs.system_candidate || 'candidate' }}
+  SYSTEM_PROFILE: ${{ inputs.gate_profile || 'balanced' }}
 
 jobs:
   evals:
@@ -45,19 +46,14 @@ jobs:
       - name: Run unit tests
         run: npm test
 
-      - name: Run deterministic eval gate
-        run: |
-          if [ "$SYSTEM_CANDIDATE" = "baseline" ]; then
-            npm run eval:baseline
-          else
-            npm run eval:candidate
-          fi
+      - name: Run synthetic model matrix and Quality Gate
+        run: node scripts/run-evals.mjs --profile all --gate-profile "$SYSTEM_PROFILE"
 
       - name: Publish quality scorecard
         if: always()
         shell: bash
         run: |
-          summary="artifacts/$SYSTEM_CANDIDATE/summary.md"
+          summary="artifacts/benchmark/summary.md"
           if [ -f "$summary" ]; then
             cat "$summary" >> "$GITHUB_STEP_SUMMARY"
           else

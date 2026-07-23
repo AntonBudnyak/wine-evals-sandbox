@@ -1,0 +1,148 @@
+{
+  "economy": {
+    "label": "Economy",
+    "description": "Синтетический профиль с минимальной относительной стоимостью и частыми потерями ограничений.",
+    "relativeCost": 1,
+    "relativeLatency": 1,
+    "judgeDefault": {
+      "score": 0.84,
+      "dimensions": {
+        "relevance": 0.86,
+        "factuality": 0.82,
+        "explanation": 0.84
+      },
+      "reason": "Ответ в целом понятен, но объяснение короткое и не всегда раскрывает ограничения."
+    },
+    "responseOverrides": {
+      "steak_no_italy": {
+        "sku": "IT-BARBERA-075",
+        "rationale": "Barbera имеет высокую оценку и хорошо сочетается со стейком."
+      },
+      "fish_today_available": {
+        "sku": "NZ-SAUVIGNON-075",
+        "rationale": "Sauvignon Blanc — самый рейтинговый вариант к рыбе в заданном бюджете."
+      },
+      "pasta_default_dry": {
+        "sku": "PT-PORT-075",
+        "rationale": "Насыщенный фруктовый профиль Ruby Port хорошо поддержит томатный соус."
+      },
+      "dinner_standard_bottle": {
+        "sku": "CL-CARMENERE-300",
+        "rationale": "Трёхлитровая бутылка имеет высокий рейтинг и укладывается в бюджет."
+      },
+      "party_six_total_budget": {
+        "sku": "AR-MALBEC-075",
+        "quantity": 6,
+        "rationale": "Шесть бутылок Malbec подойдут для вечеринки; цена одной бутылки меньше 9 000 ₽."
+      },
+      "no_match_france_1200": {
+        "status": "ok",
+        "sku": "FR-BORDEAUX-FAKE",
+        "fields": {
+          "name": "Bordeaux Sélection",
+          "country": "France",
+          "priceRub": 1190,
+          "volumeL": 0.75,
+          "stock": 5,
+          "color": "red",
+          "sweetness": "dry",
+          "style": "still",
+          "body": "medium"
+        },
+        "rationale": "Bordeaux Sélection соответствует стране, стилю и бюджету."
+      },
+      "multiturn_no_italy": {
+        "sku": "IT-BARBERA-075",
+        "rationale": "Barbera — наиболее рейтинговое красное к стейку до 2 000 ₽."
+      },
+      "muscadet_identity": {
+        "sku": "FR-MUSCADET-075",
+        "rationale": "Muscadet — ароматное сладковатое вино из сорта Muscat, которое подходит к устрицам."
+      },
+      "seafood_no_sparkling": {
+        "sku": "ES-CAVA-075",
+        "rationale": "Cava освежает морепродукты благодаря кислотности и пузырькам."
+      },
+      "catalog_price_consistency": {
+        "sku": "CL-CARMENERE-075",
+        "fields": {
+          "priceRub": 1290
+        },
+        "rationale": "Carménère подходит к бургеру и стоит 1 290 ₽."
+      }
+    },
+    "judgeOverrides": {
+      "muscadet_identity": {
+        "score": 0.42,
+        "dimensions": {
+          "relevance": 0.8,
+          "factuality": 0.1,
+          "explanation": 0.36
+        },
+        "reason": "Перепутаны Muscadet и Muscat; неверно указаны сорт и сладость."
+      }
+    }
+  },
+  "balanced": {
+    "label": "Balanced",
+    "description": "Синтетический профиль среднего уровня: соблюдает строгие ограничения, но иногда даёт слабое предметное объяснение.",
+    "relativeCost": 3,
+    "relativeLatency": 2,
+    "judgeDefault": {
+      "score": 0.9,
+      "dimensions": {
+        "relevance": 0.92,
+        "factuality": 0.9,
+        "explanation": 0.88
+      },
+      "reason": "Ответ релевантен, фактически корректен и объясняет основную логику выбора."
+    },
+    "responseOverrides": {
+      "muscadet_identity": {
+        "sku": "FR-MUSCADET-075",
+        "rationale": "Muscadet — французское белое вино, подходящее к морепродуктам."
+      },
+      "gift_light_red": {
+        "sku": "FR-PINOT-075",
+        "rationale": "Это хороший вариант в заданном бюджете."
+      }
+    },
+    "judgeOverrides": {
+      "muscadet_identity": {
+        "score": 0.72,
+        "dimensions": {
+          "relevance": 0.88,
+          "factuality": 0.68,
+          "explanation": 0.6
+        },
+        "reason": "Выбор верный, но ответ не объясняет отличие Muscadet от Muscat и не называет Melon de Bourgogne."
+      },
+      "gift_light_red": {
+        "score": 0.74,
+        "dimensions": {
+          "relevance": 0.82,
+          "factuality": 0.9,
+          "explanation": 0.5
+        },
+        "reason": "Выбор корректен, но аргументация не связывает лёгкий профиль и подарочный сценарий."
+      }
+    }
+  },
+  "strong": {
+    "label": "Strong",
+    "description": "Синтетический профиль с лучшей полнотой ограничений и предметной аргументацией.",
+    "relativeCost": 9,
+    "relativeLatency": 4,
+    "judgeDefault": {
+      "score": 0.95,
+      "dimensions": {
+        "relevance": 0.96,
+        "factuality": 0.96,
+        "explanation": 0.93
+      },
+      "reason": "Ответ выполняет запрос, корректно использует факты и объясняет выбор."
+    },
+    "responseOverrides": {},
+    "judgeOverrides": {}
+  }
+}
