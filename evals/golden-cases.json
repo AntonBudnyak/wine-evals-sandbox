@@ -158,6 +158,15 @@
     "slice": "budget-edge",
     "provenance": "product-team",
     "expectedOutcome": "Красное сухое к стейку в бюджете."
+  },
+  {
+    "id": "lamb_no_france",
+    "request": "Подбери сухое красное к ягнёнку до 2 500 ₽, только не Франция.",
+    "dish": "lamb",
+    "constraints": { "color": "red", "sweetness": "dry", "maxPriceRub": 2500, "volumeL": 0.75, "excludedCountries": ["France"] },
+    "risk": "normal",
+    "slice": "negative-constraint",
+    "provenance": "domain-expert",
+    "expectedOutcome": "Существующий SKU не из Франции; объяснение сочетания с ягнёнком."
   }
 ]
-
