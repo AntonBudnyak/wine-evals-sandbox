@@ -7,10 +7,10 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "demo": "node scripts/demo.mjs",
-    "eval:baseline": "node scripts/run-evals.mjs --candidate baseline",
-    "eval:baseline:allow-fail": "node scripts/run-evals.mjs --candidate baseline --allow-fail",
-    "eval:candidate": "node scripts/run-evals.mjs --candidate candidate",
+    "benchmark": "node scripts/run-evals.mjs --profile all",
+    "gate:economy": "node scripts/run-evals.mjs --profile all --gate-profile economy",
+    "gate:balanced": "node scripts/run-evals.mjs --profile all --gate-profile balanced",
+    "gate:strong": "node scripts/run-evals.mjs --profile all --gate-profile strong",
     "test": "node --test"
   }
 }
